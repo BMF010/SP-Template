@@ -28,4 +28,88 @@ public sealed class ResourceManager
      */
     public void RunWithDeadlock() => throw new NotImplementedException("TODO-5.1");
     public void RunSafely()       => throw new NotImplementedException("TODO-5.2");
+    public void RunWithDeadlock()
+    {
+        Thread worker1 = new Thread(() =>
+        {
+            Console.WriteLine("Worker 1");
+            lock (_deviceA)
+            {
+                Console.WriteLine("Worker 1 heeft _deviceA");
+                Thread.Sleep(50);
+                lock (_deviceB)
+                {
+                    Console.WriteLine("Worker 1 heeft _deviceB");
+                }
+            }
+        })
+        {
+            IsBackground = true
+        };
+
+        Thread worker2 = new Thread(() =>
+        {
+            Console.WriteLine("Worker 2");
+            lock (_deviceB)
+            {
+                Console.WriteLine("Worker 2 heeft _deviceB");
+                Thread.Sleep(50);
+                lock (_deviceA)
+                {
+                    Console.WriteLine("Worker 2 heeft _deviceA");
+                }
+            }
+        })
+        {
+            IsBackground = true
+        };
+
+        worker1.Start();
+        worker2.Start();
+
+        worker1.Join();
+        worker2.Join();
+    } //throw new NotImplementedException("TODO-5.1");
+    public void RunSafely()
+    {
+        Thread worker1 = new Thread(() =>
+        {
+            Console.WriteLine("Worker 1");
+            lock (_deviceA)
+            {
+                Console.WriteLine("Worker 1 heeft _deviceA");
+                Thread.Sleep(50);
+                lock (_deviceB)
+                {
+                    Console.WriteLine("Worker 1 heeft _deviceB");
+                }
+            }
+        })
+        {
+            IsBackground = true
+        };
+
+        Thread worker2 = new Thread(() =>
+        {
+            Console.WriteLine("Worker 2");
+            lock (_deviceA)
+            {
+                Console.WriteLine("Worker 2 heeft _deviceB");
+                Thread.Sleep(50);
+                lock (_deviceB)
+                {
+                    Console.WriteLine("Worker 2 heeft _deviceA");
+                }
+            }
+        })
+        {
+            IsBackground = true
+        };
+
+        worker1.Start();
+        worker2.Start();
+
+        worker1.Join();
+        worker2.Join();
+    } //throw new NotImplementedException("TODO-5.2");
 }

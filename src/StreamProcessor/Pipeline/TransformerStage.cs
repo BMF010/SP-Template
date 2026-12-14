@@ -23,10 +23,34 @@ public sealed class TransformerStage
          * │ Each thread calls WorkerLoop(). Join all before returning.     │
          * └─────────────────────────────────────────────────────────────────┘
          */
+         //TODO-1.3: Create
+        Thread[] threadsT = new Thread[PipelineConfig.TransformerThreadCount];
+        for (int i =0; i < PipelineConfig.TransformerThreadCount; i++)
+        {
+            string threadname = ("Transformer-"+ (i + 1) );
+            
+            threadsT[i] = new Thread(()=> 
+            {
+                WorkerLoop(validBuffer, resultStore,threadname );
+            });
 
+        }
+        
+        //TODO-1.3: Start
+        foreach (Thread t in threadsT)
+        {
+            t.Start();
+        }
+        //TODO-1.3: Join
+        foreach (Thread t in threadsT)
+        {
+            t.Join();
+        }
         // ── FALLBACK — remove when TODO-1.3 is done ───────────────────────
         FallbackActive = true;
         WorkerLoop(validBuffer, resultStore, "Transformer-Sequential");
+        //FallbackActive = true;
+        //WorkerLoop(validBuffer, resultStore, "Transformer-Sequential");
         // ── END FALLBACK ──────────────────────────────────────────────────
     }
 
@@ -60,6 +84,10 @@ public sealed class TransformerStage
                  * └────────────────────────────────────────────────────┘
                  */
                 resultStore.Add(result);   // ← replace this line
+                lock (ResultStoreLock)
+                { 
+                    resultStore.Add(result);   // ← replace this line
+                }
 
                 ConcurrentLogger.Log(threadName, "TRANSFORMED",
                     $"Id={reading.Id,4} Norm={norm:F4}");

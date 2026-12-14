@@ -35,11 +35,22 @@ public sealed class Aggregator
     {
         await Task.CompletedTask;
         throw new NotImplementedException("TODO-6.1");
+        return await Task.Run(()=> ComputeSync(results));
+        //await Task.CompletedTask;
+        //throw new NotImplementedException("TODO-6.1");
     }
 
     public async Task WriteReportAsync(AggregationResult result, string filePath)
     {
         await Task.CompletedTask;
         throw new NotImplementedException("TODO-6.2");
+        await using var writer = new StreamWriter(filePath);
+        await writer.WriteLineAsync($"Count:{result.Count}");
+        await writer.WriteLineAsync($"Sum:{result.Sum:F6}");
+        await writer.WriteLineAsync($"Min:{result.Min:F6}");
+        await writer.WriteLineAsync($"Max:{result.Max:F6}");
+        await writer.WriteLineAsync($"Avg:{result.Average:F6}");
+        //await Task.CompletedTask;
+        //throw new NotImplementedException("TODO-6.2");
     }
 }

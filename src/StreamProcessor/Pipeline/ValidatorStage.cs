@@ -33,10 +33,35 @@ public sealed class ValidatorStage
          * │ Forbidden: Task.Run, ThreadPool, Parallel.For                  │
          * └─────────────────────────────────────────────────────────────────┘
          */
+        // TODO-1.1: Create threads
+        Thread[] threads = new Thread[PipelineConfig.ValidatorThreadCount];
+        for (int i =0; i < PipelineConfig.ValidatorThreadCount; i++)
+        {
+            string threadname = ("validator-"+ (i + 1) );
+            
+            threads[i] = new Thread(()=> 
+            {
+                WorkerLoop(inputBuffer, validBuffer,threadname );
+            });
 
+        }
+        
+        //TODO-1.2:start
+        foreach (Thread t in threads)
+        {
+            t.Start();
+        }
+        //TODO-1.2:join
+        foreach (Thread t in threads)
+        {
+            t.Join();
+        }
+        
         // ── FALLBACK — remove this block when TODO-1.1 and 1.2 are done ──
         FallbackActive = true;   // keeps FallbackActive = true while fallback runs
         WorkerLoop(inputBuffer, validBuffer, "Validator-Sequential");
+        //FallbackActive = true;   // keeps FallbackActive = true while fallback runs
+        //WorkerLoop(inputBuffer, validBuffer, "Validator-Sequential");
         // ── END FALLBACK ──────────────────────────────────────────────────
     }
 
@@ -67,6 +92,11 @@ public sealed class ValidatorStage
                      * └────────────────────────────────────────────────────┘
                      */
                     _invalidCount++;   // ← replace this line
+                     lock (_invalidLock)
+                    {
+                        _invalidCount++;   // ← replace this line
+                    }
+                    
                     ConcurrentLogger.Log(threadName, "REJECTED",
                         $"Id={reading.Id,4} Value={reading.Value,7:F2}");
                 }
