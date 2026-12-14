@@ -14,20 +14,20 @@ Tick every TODO you have fully implemented and tested.
 
 | TODO | Description | Done | Points | Test result |
 |------|-------------|------|--------|-------------|
-| 1.1 | Create validator threads | [x] | 5 ★ | |
-| 1.2 | Start and join validator threads | [x] | 5 ★ | |
-| 1.3 | Create, start, join transformer threads | [x] | 5 ★ | |
-| 2.1 | Lock on shared invalid counter | [x] | 8 ★ | |
-| 2.2 | Lock on shared result list | [x] | 7 ★ | |
-| 3.1 | BoundedBuffer blocking queue | [x] | 20 ★ | |
-| 4.1 | Two SemaphoreSlim fields | [x] | 7 | |
-| 4.2 | Replace Monitor with SemaphoreSlim | [x] | 8 | |
-| 5.1 | Create a deadlock | [x] | 7 | |
-| 5.2 | Fix the deadlock | [x] | 8 | |
-| 6.1 | Async aggregation with Task.Run | [x] | 8 | |
-| 6.2 | Async file write with StreamWriter | [x] | 7 | |
-| 7.1 | Named pipe server | [x] | 5 | |
-| 7.2 | Named pipe client | [x] | 5 | |
+| 1.1 | Create validator threads | [x] | 5 ★ |succeeded |
+| 1.2 | Start and join validator threads | [x] | 5 ★ | succeeded|
+| 1.3 | Create, start, join transformer threads | [x] | 5 ★ | succeeded|
+| 2.1 | Lock on shared invalid counter | [x] | 8 ★ | succeeded|
+| 2.2 | Lock on shared result list | [x] | 7 ★ |succeeded |
+| 3.1 | BoundedBuffer blocking queue | [x] | 20 ★ |succeeded |
+| 4.1 | Two SemaphoreSlim fields | [x] | 7 | succeeded|
+| 4.2 | Replace Monitor with SemaphoreSlim | [x] | 8 |succeeded |
+| 5.1 | Create a deadlock | [x] | 7 | succeeded|
+| 5.2 | Fix the deadlock | [x] | 8 |succeeded |
+| 6.1 | Async aggregation with Task.Run | [x] | 8 | succeeded|
+| 6.2 | Async file write with StreamWriter | [x] | 7 | succeeded|
+| 7.1 | Named pipe server | [x] | 5 |succeeded |
+| 7.2 | Named pipe client | [x] | 5 | succeeded|
 | **Total** | | | **100** | |
 
 ★ = Required. Missing any ★ = automatic fail.
